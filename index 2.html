@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173d32">
+  <meta name="description" content="Organize sua renda, despesas e objetivos financeiros.">
+  <title>Meu Dinheiro</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div><span class="eyebrow">SEU CONTROLE FINANCEIRO</span><h1>Meu Dinheiro</h1></div>
+    <button class="icon-btn" id="backupBtn" aria-label="Exportar backup">↥</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="monthline"><span>RESUMO DO MÊS</span><input id="monthPicker" type="month" aria-label="Selecionar mês"></div>
+      <p class="muted light">Saldo do mês</p>
+      <div class="balance" id="balance">R$ 0,00</div>
+      <div class="income-line">Renda mensal <strong id="incomeLabel">R$ 0,00</strong> <button id="editIncome" class="text-btn">Editar</button></div>
+    </section>
+    <section class="stats">
+      <article><span>Entradas</span><strong class="positive" id="incomeTotal">R$ 0,00</strong></article>
+      <article><span>Despesas</span><strong class="negative" id="expenseTotal">R$ 0,00</strong></article>
+    </section>
+    <section class="panel">
+      <div class="section-head"><h2>Meu orçamento</h2><button class="text-btn" id="editCategories">Editar limites</button></div>
+      <div id="categoryList"></div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><h2>Movimentações</h2><span class="small" id="transactionCount">0 registros</span></div>
+      <div id="transactions" class="transactions"><p class="empty">Nenhuma movimentação neste mês.</p></div>
+    </section>
+    <section class="panel form-panel">
+      <h2>Adicionar movimentação</h2>
+      <form id="transactionForm">
+        <div class="toggle"><label><input type="radio" name="kind" value="expense" checked> Despesa</label><label><input type="radio" name="kind" value="income"> Entrada</label></div>
+        <label>Descrição<input id="description" maxlength="50" placeholder="Ex.: mercado" required></label>
+        <div class="two">
+          <label>Valor (R$)<input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00" required></label>
+          <label>Data<input id="date" type="date" required></label>
+        </div>
+        <label>Categoria<select id="category"></select></label>
+        <button class="primary" type="submit">Adicionar movimentação</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Segurança dos dados</h2>
+      <p class="small">Seus registros ficam neste navegador, neste iPhone. Exporte um backup regularmente e guarde o arquivo em um local seguro.</p>
+      <div class="two buttons"><button id="exportBtn" class="secondary">Exportar backup</button><label class="secondary file-label">Restaurar backup<input id="importFile" type="file" accept="application/json,.json" hidden></label></div>
+    </section>
+  </main>
+  <footer>Feito para organizar sua vida financeira. Seus dados são seus.</footer>
+
+  <dialog id="incomeDialog">
+    <form method="dialog" id="incomeForm">
+      <h2>Renda mensal</h2><p class="small">Defina o valor que você recebe neste mês. Alterar um mês não muda os anteriores.</p>
+      <label>Valor (R$)<input id="incomeInput" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancelar</button><button class="primary" id="saveIncome" value="save">Salvar</button></div>
+    </form>
+  </dialog>
+  <dialog id="categoryDialog">
+    <form method="dialog" id="categoryForm">
+      <h2>Limites do orçamento</h2><p class="small">Defina quanto pretende reservar para cada categoria neste mês.</p>
+      <div id="categoryInputs"></div>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancelar</button><button class="primary" id="saveCategories" value="save">Salvar limites</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
