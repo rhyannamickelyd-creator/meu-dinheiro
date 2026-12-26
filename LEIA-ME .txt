@@ -1,0 +1,27 @@
+MEU DINHEIRO - VERSÃO PWA
+
+Este projeto é um aplicativo web instalável (PWA), pensado para iPhone.
+
+ARQUIVOS
+- index.html: estrutura das telas
+- styles.css: aparência
+- app.js: funções e armazenamento local
+- manifest.webmanifest: configuração de instalação
+- sw.js: funcionamento offline após a primeira visita
+- icons/: ícones do aplicativo
+
+PUBLICAÇÃO
+1. Publique todos os arquivos mantendo a estrutura de pastas em um serviço de hospedagem HTTPS.
+2. Abra o endereço publicado no Safari do iPhone.
+3. Toque em Compartilhar > Adicionar à Tela de Início.
+4. Abra pelo ícone criado.
+
+DADOS
+- Os dados ficam no localStorage do navegador/origem deste site.
+- A renda e os limites são guardados separadamente por mês.
+- Exportar backup salva um arquivo JSON.
+- Restaurar backup importa esse arquivo.
+- Apagar dados do Safari ou perder o acesso à origem pode apagar os registros. Exporte backups regularmente.
+
+PRIVACIDADE
+Não há envio dos registros financeiros para um servidor neste código. O serviço de hospedagem entrega apenas os arquivos do aplicativo.
